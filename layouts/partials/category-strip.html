@@ -1,0 +1,9 @@
+{{- $order := slice "life" "thoughts" "learning" "science" -}}
+<nav class="category-strip" aria-label="دسته‌بندی‌ها">
+  <a class="category-link" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>همه</a>
+  {{- range $slug := $order -}}
+    {{- with site.GetPage (printf "/categories/%s" $slug) -}}
+      <a class="category-link" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+    {{- end -}}
+  {{- end -}}
+</nav>

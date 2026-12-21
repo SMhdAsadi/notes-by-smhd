@@ -3,15 +3,9 @@
     <header class="list-header">
       <h1>{{ .Title }}</h1>
     </header>
-    <ul class="post-list">
-      {{ range .Pages.ByDate.Reverse }}
-        <li class="post-row">
-          <a class="post-row-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ if not .Date.IsZero }}
-            <time class="post-row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-          {{ end }}
-        </li>
-      {{ end }}
-    </ul>
+    {{ if and (eq .Kind "term") (eq .Data.Singular "category") }}
+      {{ partial "category-strip.html" . }}
+    {{ end }}
+    {{ partial "post-groups.html" .Pages }}
   </section>
 {{ end }}

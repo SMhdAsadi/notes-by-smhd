@@ -1,0 +1,26 @@
+{{- $pages := .ByDate.Reverse -}}
+{{- $years := slice -}}
+{{- $grouped := newScratch -}}
+{{- range $pages -}}
+  {{- $j := partial "jalali.html" .Date -}}
+  {{- $yk := printf "%04d" $j.year -}}
+  {{- if not (in $years $yk) -}}
+    {{- $years = $years | append $yk -}}
+    {{- $grouped.Set $yk (slice) -}}
+    {{- $grouped.Set (printf "label-%s" $yk) $j.yearFa -}}
+  {{- end -}}
+  {{- $grouped.Add $yk (slice (dict "page" . "jalali" $j)) -}}
+{{- end -}}
+{{- range sort $years "value" "desc" -}}
+  <section class="year-group">
+    <h2 class="year-heading">{{ $grouped.Get (printf "label-%s" .) }}</h2>
+    <ul class="post-list">
+      {{- range ($grouped.Get .) -}}
+        <li class="post-row">
+          <a class="post-row-title" href="{{ .page.RelPermalink }}">{{ .page.Title }}</a>
+          <time class="post-row-date" datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .jalali.formatted }}</time>
+        </li>
+      {{- end -}}
+    </ul>
+  </section>
+{{- end -}}
