@@ -1,0 +1,37 @@
+{{- $siteEnabled := cond (isset site.Params.comments "enabled") site.Params.comments.enabled false -}}
+{{- $pageEnabled := cond (isset .Params "comments") .Params.comments $siteEnabled -}}
+{{- if and $pageEnabled (eq (site.Params.comments.provider | default "") "giscus") (eq .Section "posts") -}}
+  {{- $g := site.Params.comments.giscus -}}
+  <section class="article-comments" aria-label="دیدگاه‌ها">
+    <div id="giscus-container"></div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var saved = root.getAttribute("data-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light");
+        var script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.setAttribute("data-repo", {{ $g.repo }});
+        script.setAttribute("data-repo-id", {{ $g.repoID }});
+        script.setAttribute("data-category", {{ $g.category }});
+        script.setAttribute("data-category-id", {{ $g.categoryID }});
+        script.setAttribute("data-mapping", {{ $g.mapping }});
+        script.setAttribute("data-strict", {{ printf "%v" $g.strict }});
+        script.setAttribute("data-reactions-enabled", {{ printf "%v" $g.reactionsEnabled }});
+        script.setAttribute("data-emit-metadata", {{ printf "%v" $g.emitMetadata }});
+        script.setAttribute("data-input-position", {{ $g.inputPosition }});
+        script.setAttribute("data-theme", theme);
+        script.setAttribute("data-lang", {{ $g.lang }});
+        script.setAttribute("crossorigin", {{ $g.crossOrigin }});
+        {{- if $g.async }}
+        script.async = true;
+        {{- end }}
+        var container = document.getElementById("giscus-container");
+        if (container) {
+          container.appendChild(script);
+        }
+      })();
+    </script>
+  </section>
+{{- end -}}
