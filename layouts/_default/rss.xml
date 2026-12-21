@@ -8,7 +8,7 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+    <title>{{ (cond .IsHome site.Title (printf "%s — %s" .Title site.Title)) | transform.XMLEscape | safeHTML }}</title>
     <link>{{ .Permalink }}</link>
     <description>یادداشت‌ها و نوشته‌های فارسی در {{ site.Title }}</description>
     <language>{{ site.Language.Locale | default "fa-IR" }}</language>
@@ -24,7 +24,7 @@
     {{- end }}
     {{- range $pages }}
     <item>
-      <title>{{ .Title }}</title>
+      <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
       <link>{{ .Permalink }}</link>
       {{- if not .Date.IsZero }}
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
