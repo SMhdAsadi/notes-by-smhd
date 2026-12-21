@@ -1,42 +1,29 @@
-{{- $src := .Destination -}}
+{{- $src := .Destination | safeURL -}}
 {{- $alt := .Text | plainify -}}
 {{- $title := .Title -}}
-{{- $url := urls.Parse $src -}}
-{{- $isExternal := or (ne $url.Scheme "") (strings.HasPrefix $src "//") -}}
-{{- $img := false -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $isExternal := or (ne $url.Scheme "") (strings.HasPrefix .Destination "//") -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
 
 {{- if not $isExternal -}}
   {{- $lookup := strings.TrimPrefix "./" $url.Path -}}
   {{- with .Page.Resources.GetMatch $lookup -}}
     {{- if eq .ResourceType "image" -}}
-      {{- $img = . -}}
-    {{- end -}}
-  {{- end -}}
-  {{- if not $img -}}
-    {{- with .Page.Resources.GetMatch (printf "*%s" $lookup) -}}
-      {{- if eq .ResourceType "image" -}}
-        {{- $img = . -}}
+      {{- $src = .RelPermalink -}}
+      {{- if ne .MediaType.SubType "svg" -}}
+        {{- $width = .Width -}}
+        {{- $height = .Height -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{- if $img -}}
-  {{- $hasDims := ne $img.MediaType.SubType "svg" -}}
-  <img
-    src="{{ $img.RelPermalink }}"
-    alt="{{ $alt }}"
-    {{- with $title }} title="{{ . }}"{{ end -}}
-    {{- if $hasDims }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }}
-    loading="lazy"
-    decoding="async"
-  >
-{{- else -}}
-  <img
-    src="{{ $src | safeURL }}"
-    alt="{{ $alt }}"
-    {{- with $title }} title="{{ . }}"{{ end }}
-    loading="lazy"
-    decoding="async"
-  >
-{{- end -}}
+<img
+  src="{{ $src }}"
+  alt="{{ $alt }}"
+  {{- with $title }} title="{{ . }}"{{ end -}}
+  {{- if and $width $height }} width="{{ $width }}" height="{{ $height }}"{{ end }}
+  loading="lazy"
+  decoding="async"
+>

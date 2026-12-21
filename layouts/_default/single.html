@@ -11,7 +11,7 @@
           {{ end }}
           {{ if $isPost }}
             {{ with .GetTerms "categories" }}
-              <span class="article-meta-sep" aria-hidden="true">·</span>
+              {{ if not $.Date.IsZero }}<span class="article-meta-sep" aria-hidden="true">·</span>{{ end }}
               <span class="article-categories">
                 {{ range $i, $term := . }}{{ if $i }}، {{ end }}<a class="article-category" href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>{{ end }}
               </span>
@@ -22,7 +22,8 @@
     </header>
 
     {{ if $isPost }}
-      {{ $tocEnabled := cond (isset .Params "toc") .Params.toc (site.Params.article.toc | default true) }}
+      {{ $siteToc := cond (isset site.Params.article "toc") site.Params.article.toc true }}
+      {{ $tocEnabled := cond (isset .Params "toc") .Params.toc $siteToc }}
       {{ $tocItems := len (findRE "<li[ >]" .TableOfContents) }}
       {{ if and $tocEnabled (or (ge $tocItems 5) (and (ge $tocItems 3) (ge .WordCount 800))) }}
         <details class="article-toc">
@@ -55,11 +56,19 @@
           </nav>
         {{ end }}
 
+        {{ $telegramURL := "" }}
+        {{ range site.Menus.social }}
+          {{ if eq .Identifier "telegram" }}
+            {{ $telegramURL = .URL }}
+          {{ end }}
+        {{ end }}
         <p class="post-follow">
           نوشته‌های جدید را می‌توانید از طریق
           <a href="{{ "index.xml" | relURL }}">فید RSS</a>
+          {{- with $telegramURL }}
           یا
-          <a href="https://t.me/SMhdAsadi" rel="noopener noreferrer">تلگرام</a>
+          <a href="{{ . }}" rel="noopener noreferrer">تلگرام</a>
+          {{- end }}
           دنبال کنید.
         </p>
       </footer>
