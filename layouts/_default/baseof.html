@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ $themeJS := resources.Get "js/theme.js" | minify | fingerprint }}
   <script src="{{ $themeJS.RelPermalink }}" integrity="{{ $themeJS.Data.Integrity }}" defer></script>
-  {{ if .Params.math }}{{ partial "math.html" . }}{{ end }}
+  {{ if eq .Params.math true }}{{ partial "math.html" . }}{{ end }}
 </head>
 <body>
   <div class="site-shell">

@@ -487,18 +487,6 @@ button:focus-visible {
   margin: 1.5rem auto;
 }
 
-/* Math (KaTeX) */
-.katex {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-.katex-display {
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 0.25rem 0;
-}
-
 /* Article footer: prev/next nav & follow invitation */
 .article-footer {
   margin-top: 3rem;
