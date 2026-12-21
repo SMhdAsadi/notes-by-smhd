@@ -1,11 +1,5 @@
 mainSections = ['posts']
 
-[sidebar]
-  emoji = '⏳'
-  subtitle = 'یادداشت های سید محمد اسدی'
-  [sidebar.avatar]
-    src = 'notes-by-smhd.png'
-
 [article]
   toc = true
 
@@ -32,23 +26,6 @@ mainSections = ['posts']
     lang = 'fa'
     crossOrigin = 'anonymous'
     async = true
-
-[widgets]
-  [[widgets.page]]
-    type = 'toc'
-  [[widgets.homepage]]
-    [[widgets.homepage]]
-        type = 'search'
-    [[widgets.homepage]]
-      type = 'archives'
-    [[widgets.homepage]]
-      type = 'categories'
-      [widgets.homepage.params]
-        limit = 10
-    [[widgets.homepage]]
-      type = 'tag-cloud'
-      [widgets.homepage.params]
-        limit = 10
 
 [footer]
   since = 2025

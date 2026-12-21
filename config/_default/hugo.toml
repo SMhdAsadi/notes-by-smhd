@@ -1,15 +1,14 @@
 baseURL = 'https://notesbysmhd.ir/'
-languageCode = 'fa-IR'
-theme = 'hugo-theme-stack'
+locale = 'fa-IR'
 title = 'Notes By SMhd'
 enableRobotsTXT = true
 
 defaultContentLanguage = 'fa'
 [languages]
   [languages.fa]
-    languageName = 'فارسی'
-    languageCode = 'fa-IR'
-    languageDirection = 'rtl'
+    label = 'فارسی'
+    locale = 'fa-IR'
+    direction = 'rtl'
     weight = 1
 
 [markup]
