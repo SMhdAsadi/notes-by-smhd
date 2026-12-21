@@ -1,11 +1,26 @@
 {{ define "main" }}
   <section class="list-section">
-    <header class="list-header">
-      <h1>{{ .Title }}</h1>
-    </header>
-    {{ if and (eq .Kind "term") (eq .Data.Singular "category") }}
+    {{ if and (eq .Kind "taxonomy") (eq .Data.Singular "category") }}
+      <header class="list-header">
+        <h1>دسته‌بندی‌ها</h1>
+      </header>
       {{ partial "category-strip.html" . }}
+      <ul class="post-list">
+        {{ range .Pages }}
+          <li class="post-row">
+            <a class="post-row-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <span class="post-row-date">{{ partial "persian-digits.html" (len .Pages) }} نوشته</span>
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <header class="list-header">
+        <h1>{{ .Title }}</h1>
+      </header>
+      {{ if and (eq .Kind "term") (eq .Data.Singular "category") }}
+        {{ partial "category-strip.html" . }}
+      {{ end }}
+      {{ partial "post-groups.html" .Pages }}
     {{ end }}
-    {{ partial "post-groups.html" .Pages }}
   </section>
 {{ end }}

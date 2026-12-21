@@ -1,15 +1,23 @@
-{{- $pages := .ByDate.Reverse -}}
+{{- $dated := slice -}}
+{{- $undated := slice -}}
+{{- range .ByDate.Reverse -}}
+  {{- if not .Date.IsZero -}}
+    {{- $dated = $dated | append . -}}
+  {{- else -}}
+    {{- $undated = $undated | append . -}}
+  {{- end -}}
+{{- end -}}
 {{- $years := slice -}}
 {{- $grouped := newScratch -}}
-{{- range $pages -}}
-  {{- $j := partial "jalali.html" .Date -}}
-  {{- $yk := printf "%04d" $j.year -}}
-  {{- if not (in $years $yk) -}}
-    {{- $years = $years | append $yk -}}
-    {{- $grouped.Set $yk (slice) -}}
-    {{- $grouped.Set (printf "label-%s" $yk) $j.yearFa -}}
+{{- range $dated -}}
+  {{- $jalali := partial "jalali.html" .Date -}}
+  {{- $yearKey := printf "%04d" $jalali.year -}}
+  {{- if not (in $years $yearKey) -}}
+    {{- $years = $years | append $yearKey -}}
+    {{- $grouped.Set $yearKey (slice) -}}
+    {{- $grouped.Set (printf "label-%s" $yearKey) $jalali.yearFa -}}
   {{- end -}}
-  {{- $grouped.Add $yk (slice (dict "page" . "jalali" $j)) -}}
+  {{- $grouped.Add $yearKey (slice (dict "page" . "jalali" $jalali)) -}}
 {{- end -}}
 {{- range sort $years "value" "desc" -}}
   <section class="year-group">
@@ -23,4 +31,13 @@
       {{- end -}}
     </ul>
   </section>
+{{- end -}}
+{{- if $undated -}}
+  <ul class="post-list">
+    {{- range $undated -}}
+      <li class="post-row">
+        <a class="post-row-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+    {{- end -}}
+  </ul>
 {{- end -}}
