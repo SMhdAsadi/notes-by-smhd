@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="footer-links">
     {{ range site.Menus.social }}
-      <a href="{{ .URL }}" rel="noopener noreferrer">{{ .Name }}</a>
+      <a href="{{ .URL }}"{{ if not (strings.HasPrefix .URL site.BaseURL) }} rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
     {{ end }}
   </div>
   <p class="footer-meta">© {{ site.Params.footer.since }}–{{ now.Year }} {{ site.Title }}</p>

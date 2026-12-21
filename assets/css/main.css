@@ -186,7 +186,6 @@ button:focus-visible {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid transparent;
 }
 
 .post-row-title {
@@ -256,7 +255,8 @@ button:focus-visible {
 }
 
 .article-content blockquote {
-  padding: 0.1rem 1.1rem 0.1rem 0;
+  padding-block: 0.1rem;
+  padding-inline: 1.1rem 0;
   border-inline-start: 3px solid var(--accent);
   color: var(--text-muted);
 }
