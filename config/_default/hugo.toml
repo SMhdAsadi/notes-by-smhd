@@ -16,3 +16,6 @@ defaultContentLanguage = 'fa'
   [markup.tableOfContents]
     endLevel = 3
     startLevel = 1
+
+[taxonomies]
+  category = 'categories'
