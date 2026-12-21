@@ -8,5 +8,5 @@ hugo_stats.json
 # Finder (macOS) folder config
 .DS_Store
 
-# Obsidian cache
-.obsidian
+# Obsidian Vault Config
+.obsidian/
