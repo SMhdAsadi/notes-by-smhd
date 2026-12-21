@@ -1,0 +1,91 @@
+{{- $title := site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+{{- else if eq .Kind "404" -}}
+  {{- $title = printf "صفحه پیدا نشد — %s" site.Title -}}
+{{- else if and (eq .Kind "taxonomy") (eq .Data.Singular "category") -}}
+  {{- $title = printf "دسته‌بندی‌ها — %s" site.Title -}}
+{{- else -}}
+  {{- $title = printf "%s — %s" .Title site.Title -}}
+{{- end -}}
+
+{{- $description := "" -}}
+{{- with .Description -}}
+  {{- $description = . | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- else -}}
+  {{- if and (not .IsHome) (ne .Kind "404") .Summary -}}
+    {{- $description = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 -}}
+  {{- else -}}
+    {{- $description = "یادداشت‌ها و نوشته‌های فارسی درباره زندگی، تفکر، یادگیری و علم و فناوری" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $isPost := and .IsPage (eq .Section "posts") -}}
+{{- $ogImage := "og-default.png" | absURL -}}
+{{- with .Params.image -}}
+  {{- if or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") -}}
+    {{- $ogImage = . -}}
+  {{- else -}}
+    {{- with $.Resources.GetMatch (strings.TrimPrefix "./" .) -}}
+      {{- $ogImage = .Permalink -}}
+    {{- else -}}
+      {{- $ogImage = strings.TrimPrefix "/" . | absURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $twitterCard := site.Params.opengraph.twitter.card | default "summary_large_image" -}}
+{{- $twitterSite := site.Params.opengraph.twitter.site | default "" -}}
+
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}">
+{{- if ne .Kind "404" }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<meta property="og:locale" content="{{ strings.Replace (site.Language.Locale | default "fa-IR") "-" "_" }}">
+<meta property="og:image" content="{{ $ogImage }}">
+{{- if $isPost }}
+  {{- if not .Date.IsZero }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+  {{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="{{ $twitterCard }}">
+{{- with $twitterSite }}
+<meta name="twitter:site" content="@{{ strings.TrimPrefix "@" . }}">
+{{- end }}
+<meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+
+{{- if $isPost }}
+  {{- $published := .Date.Format "2006-01-02T15:04:05Z07:00" -}}
+  {{- $modified := cond (not .Lastmod.IsZero) (.Lastmod.Format "2006-01-02T15:04:05Z07:00") $published -}}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $description
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "datePublished" $published
+    "dateModified" $modified
+    "image" $ogImage
+    "inLanguage" (site.Language.Locale | default "fa-IR")
+    "author" (dict "@type" "Person" "name" "SMhd Asadi" "url" site.BaseURL)
+    "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL)
+  -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
