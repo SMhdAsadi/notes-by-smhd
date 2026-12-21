@@ -3,9 +3,7 @@ date = '2025-07-07T21:56:16+03:30'
 draft = false
 title = 'چرا وقتی نوشابه نخوردم بهش برخورد؟'
 description = 'آیا فرق داشتن هنوز هم خطرناکه؟ نگاهی به واکنش آدم ها به انتخاب های غیرعادی'
-categories = ['lifestyle']
-keywords = ['نوشابه', 'انتخاب متفاوت', 'رفتار اجتماعی', 'تفاوت فرهنگی', 'فشار گروه', 'سبک زندگی سالم', 'چرا نوشابه نخوریم', 'واکنش به تفاوت', 'روانشناسی جمعی', 'سالم زیستن', 'soda', 'social behavior', 'group pressure', 'healthy lifestyle', 'cultural differences', 'psychology of difference', 'not drinking soda', 'personal choice']
-tags = ['سبک زندگی', 'روانشناسی اجتماعی']
+categories = ['life']
 image = 'header.webp'
 +++
 

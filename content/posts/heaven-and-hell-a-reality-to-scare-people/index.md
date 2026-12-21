@@ -3,9 +3,7 @@ date = '2021-07-16T14:05:19+03:30'
 draft = false
 title = 'بهشت و جهنم، حقیقتی برای ترساندن مردم'
 description = 'بررسی مفهوم بهشت و جهنم و نقش عشق به خدا به جای ترس.'
-categories = ['philosophy']
-keywords = ['بهشت', 'جهنم', 'ترس', 'عشق به خدا', 'پل صراط', 'مفهوم بهشت و جهنم', 'ملت عشق', 'بهشت و جهنم در اسلام', 'بهشت و جهنم در ادیان', 'Heaven', 'Hell', 'Fear', 'Love of God', 'Serat Bridge', 'Concept of Heaven and Hell', 'The Forty Rules of Love', 'Heaven and Hell in Islam', 'Heaven and Hell in Religions']
-tags = ['بهشت', 'جهنم', 'ترس', 'عشق به خدا', 'پل صراط', 'مفهوم بهشت و جهنم', 'ملت عشق', 'بهشت و جهنم در اسلام', 'بهشت و جهنم در ادیان', 'Heaven', 'Hell', 'Fear', 'Love of God', 'Serat Bridge', 'Concept of Heaven and Hell', 'The Forty Rules of Love', 'Heaven and Hell in Islam', 'Heaven and Hell in Religions']
+categories = ['thoughts']
 image = 'banner.webp'
 +++
 

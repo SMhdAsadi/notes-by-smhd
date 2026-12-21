@@ -3,9 +3,7 @@ date = '2021-05-22T18:54:48+03:30'
 draft = false
 title = 'رویای شفاف، تجربه دنیایی جدید'
 description = 'رویای شفاف چیه؟ چه کارهایی میشه تو دنیای خواب انجام داد؟ آیا هرکسی می‌تونه خواب شفاف ببینه؟'
-categories = ['tutorial', 'science']
-keywords = ['رویای شفاف', 'تجربه خواب شفاف', 'آموزش رویای شفاف', 'lucid dreaming', 'lucid dream techniques', 'خواب شفاف', 'تکنیک‌های خواب شفاف', 'self-awareness in dreams', 'خودآگاهی در خواب', 'REM sleep', 'چرخه خواب', 'خواب REM', 'خواب درمانی', 'dream journal', 'دفترچه رویا', 'خودشناسی در خواب', 'self-discovery in dreams']
-tags = ['رویای شفاف', 'تجربه خواب شفاف', 'آموزش رویای شفاف', 'lucid dreaming', 'lucid dream techniques', 'خواب شفاف', 'تکنیک‌های خواب شفاف', 'self-awareness in dreams', 'خودآگاهی در خواب', 'REM sleep', 'چرخه خواب', 'خواب REM', 'خواب درمانی', 'dream journal', 'دفترچه رویا', 'خودشناسی در خواب', 'self-discovery in dreams']
+categories = ['science']
 image = 'banner.webp'
 +++
 

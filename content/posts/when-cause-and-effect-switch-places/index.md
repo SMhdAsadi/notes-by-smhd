@@ -3,9 +3,7 @@ date = '2025-08-14T12:15:03+03:30'
 draft = false
 title = 'وقتی علت و معلول جایشان را عوض می کنند'
 description = 'در این پست درباره جابجایی علت و معلول در زندگی روزمره صحبت می کنم و اینکه چطور تعادل واقعی را پیدا کنیم.'
-categories = ['lifestyle', 'personal-growth']
-keywords = ["علت و معلول", "تعادل زندگی", "سلامتی", "مراقبت از بدن", "انگیزه", "بازخورد", "feedback loop", "iteration", "cause and effect", "self improvement", "زندگی روزمره", "یادگیری", "توسعه فردی", "ارتباطات", "health", "personal development"]
-tags = ["self-improvement", "health", "personal-development"]
+categories = ['thoughts']
 image = 'banner.webp'
 +++
 

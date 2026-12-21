@@ -3,9 +3,7 @@ date = '2025-04-01T15:02:23+03:30'
 draft = false
 title = 'در ۱۴۰۳ بر من چه گذشت؟'
 description = 'مروری بر اتفاقات و چالش‌های مهم سال ۱۴۰۳'
-categories = []
-keywords = ["سالنامه ۱۴۰۳", "خاطرات شخصی", "تجربه زندگی", "یادگیری", "سفر", "دانشگاه", "پروژ کارشناسی", "مصاحبه شغلی", "کربلا", "کیش", "دویدن", "رژیم کتوژنیک", "خرید لپتاپ", "خرید موبایل", "امریه سربازی", "وبلاگ نویسی", "NotesBySMhd", "life experience", "personal story", "annual review", "university project", "job interview", "Iraq travel", "Kish Island", "running", "ketogenic diet", "MacBook Pro", "iPhone", "military exemption", "blogging", "self improvement"]
-tags = ["سالنامه", "خاطرات", "زندگی شخصی", "مرور سال"]
+categories = ['life']
 image = 'banner.webp'
 +++
 

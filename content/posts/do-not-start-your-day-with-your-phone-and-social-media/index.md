@@ -3,9 +3,7 @@ date = '2021-07-29T14:15:02+03:30'
 draft = false
 title = 'روز خود را با موبایل و فضای مجازی شروع نکنید'
 description = 'در این نوشته به تاثیرات منفی این عادت و راهکارهای جایگزین می پردازیم.'
-categories = ['lifestyle']
-keywords = ['شروع روز', 'موبایل', 'فضای مجازی', 'اخبار منفی', 'مدیریت اطلاعات', 'سلامت روان', 'نوشتن', 'آرامش ذهن', 'شبکه‌های اجتماعی', 'روزمرگی', 'mental health', 'social media', 'morning routine', 'negative news', 'information management', 'writing', 'mindfulness', 'digital detox']
-tags = ['شروع روز', 'موبایل', 'فضای مجازی', 'اخبار منفی', 'مدیریت اطلاعات', 'سلامت روان', 'نوشتن', 'آرامش ذهن', 'شبکه‌های اجتماعی', 'روزمرگی', 'mental health', 'social media', 'morning routine', 'negative news', 'information management', 'writing', 'mindfulness', 'digital detox']
+categories = ['life']
 image = 'banner.webp'
 +++
 

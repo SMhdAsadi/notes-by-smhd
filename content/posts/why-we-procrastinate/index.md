@@ -3,9 +3,7 @@ date = '2021-05-28T22:10:30+03:30'
 draft = false
 title = 'چرا در انجام کارهایمان تعلل می کنیم؟'
 description = 'دو سوال اساسی برای از بین بردن Procrastination یا دست‌دست کردن'
-categories = ['personal-growth', 'productivity', 'tutorial']
-keywords = ['تعلل', 'Procrastination', 'چرا تعلل می‌کنیم', 'راه‌های جلوگیری از تعلل', 'افزایش بهره‌وری', 'مدیریت زمان', 'تکنیک پومودورو', 'لیست کارها', 'عادت‌های خوب', 'توسعه فردی', 'productivity', 'time management', 'pomodoro technique', 'good habits', 'personal growth']
-tags = ['تعلل', 'Procrastination', 'چرا تعلل می‌کنیم', 'راه‌های جلوگیری از تعلل', 'افزایش بهره‌وری', 'مدیریت زمان', 'تکنیک پومودورو', 'لیست کارها', 'عادت‌های خوب', 'توسعه فردی', 'productivity', 'time management', 'pomodoro technique', 'good habits', 'personal growth']
+categories = ['learning']
 image = 'banner.webp'
 +++
 

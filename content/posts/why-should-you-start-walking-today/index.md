@@ -3,9 +3,7 @@ date = '2021-06-11T17:36:24+03:30'
 draft = false
 title = 'چرا باید از همین امروز پیاده‌روی را شروع کنید؟'
 description = 'بیاین درباره فواید پیاده روی برای روح و روان صحبت کنیم و ببینیم چطور این کار ساده می تونه کیفیت زندگی مون رو بهتر کنه.'
-categories = ['health', 'lifestyle', 'personal-growth', 'productivity', 'tutorial']
-keywords = ['پیاده‌روی', 'فواید پیاده‌روی', 'سلامت روان', 'سلامت جسم', 'تفکر', 'آرامش', 'انرژی', 'احساسات', 'دوستان', 'زندگی سالم', 'walking', 'benefits of walking', 'mental health', 'physical health', 'thinking', 'relaxation', 'energy', 'emotions', 'friends', 'healthy living']
-tags = ['پیاده‌روی', 'فواید پیاده‌روی', 'سلامت روان', 'سلامت جسم', 'تفکر', 'آرامش', 'انرژی', 'احساسات', 'دوستان', 'زندگی سالم', 'walking', 'benefits of walking', 'mental health', 'physical health', 'thinking', 'relaxation', 'energy', 'emotions', 'friends', 'healthy living']
+categories = ['life']
 image = 'banner.webp'
 +++
 

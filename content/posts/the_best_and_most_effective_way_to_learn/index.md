@@ -3,9 +3,7 @@ date = '2021-05-01T08:49:36+03:30'
 draft = false
 title = 'بهترین و موثرترین روش یادگیری'
 description = 'همه تا حالا از روش اشتباهی برای درس خوندن استفاده می‌کردیم! واقعا بهترین راه برای یادگیری چیه؟'
-categories = ['tutorial', 'personal-growth', 'science']
-keywords = ['روش‌های یادگیری', 'یادگیری موثر', 'فراخوانی فعال', 'تکرار با فاصله', 'فلش‌کارت', 'انکی', 'تحقیقات یادگیری', 'بهره‌وری در یادگیری', 'anki', 'flashcard', 'spaced repetition', 'active recall', 'learning']
-tags = ['روش‌های یادگیری', 'یادگیری موثر', 'فراخوانی فعال', 'تکرار با فاصله', 'فلش‌کارت', 'انکی', 'تحقیقات یادگیری', 'بهره‌وری در یادگیری', 'anki', 'flashcard', 'spaced repetition', 'active recall', 'learning']
+categories = ['learning']
 image = 'banner.webp'
 +++
 

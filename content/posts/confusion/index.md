@@ -3,9 +3,7 @@ date = '2021-06-25T18:25:12+03:30'
 draft = false
 title = 'سردرگمی'
 description = 'در این نوشته از سردرگمی های ذهنی و فلسفی ام می گویم و سوالاتی که در این راه برایم پیش آمده اند. آیا باورهایمان درست اند؟'
-categories = ['philosophy']
-keywords = ['سردرگمی', 'فلسفه', 'باورها', 'زندگی روزمره', 'کتاب‌خوانی', 'کرونا', 'تفکر انتقادی', 'معرفت‌شناسی', 'شک‌گرایی', 'فلسفه زندگی', 'mental confusion', 'philosophy', 'beliefs', 'daily life', 'reading books', 'COVID-19', 'critical thinking', 'epistemology', 'skepticism', 'philosophy of life']
-tags = ['سردرگمی', 'فلسفه', 'باورها', 'زندگی روزمره', 'کتاب‌خوانی', 'کرونا', 'تفکر انتقادی', 'معرفت‌شناسی', 'شک‌گرایی', 'فلسفه زندگی', 'mental confusion', 'philosophy', 'beliefs', 'daily life', 'reading books', 'COVID-19', 'critical thinking', 'epistemology', 'skepticism', 'philosophy of life']
+categories = ['thoughts']
 image = 'banner.webp'
 +++
 

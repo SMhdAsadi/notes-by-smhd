@@ -3,9 +3,7 @@ date = '2021-08-27'
 draft = false
 title = 'چجوری مثل یه برنامه نویس فکر کنیم؟'
 description = 'در این نوشته یاد می گیرید چطور مسائل را به روش های کاربردی و مؤثر حل کنید. با چارچوب های حل مسئله آشنا شوید و مهارت های خود را تقویت کنید.'
-categories = ['tutorial', 'technology']
-keywords = ['حل مسئله', 'تفکر برنامه‌نویسی', 'آموزش برنامه‌نویسی', 'مهارت‌های برنامه‌نویسی', 'problem solving', 'programmer mindset', 'programming tutorial', 'coding skills']
-tags = ['حل مسئله', 'تفکر برنامه‌نویسی', 'آموزش برنامه‌نویسی', 'مهارت‌های برنامه‌نویسی', 'problem solving', 'programmer mindset', 'programming tutorial', 'coding skills']
+categories = ['science', 'learning']
 math = true
 image = 'banner.webp'
 +++
