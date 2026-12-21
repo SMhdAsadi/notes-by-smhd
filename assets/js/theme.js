@@ -38,6 +38,7 @@
   if (toggle) {
     toggle.addEventListener("click", function () {
       var next = getActiveTheme() === "dark" ? "light" : "dark";
+      root.classList.add("theme-ready");
       root.setAttribute("data-theme", next);
       try {
         localStorage.setItem("theme", next);

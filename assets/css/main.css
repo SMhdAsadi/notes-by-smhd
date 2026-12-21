@@ -57,6 +57,12 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-ready {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
 body {
   margin: 0;
   padding: 0 1.25rem;

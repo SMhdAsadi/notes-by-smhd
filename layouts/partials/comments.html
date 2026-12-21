@@ -9,7 +9,9 @@
         var root = document.documentElement;
         var saved = root.getAttribute("data-theme");
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light");
+        var lightTheme = {{ $g.lightTheme | default "light" }};
+        var darkTheme = {{ $g.darkTheme | default "dark" }};
+        var theme = saved === "light" ? lightTheme : (saved === "dark" ? darkTheme : (prefersDark ? darkTheme : lightTheme));
         var script = document.createElement("script");
         script.src = "https://giscus.app/client.js";
         script.setAttribute("data-repo", {{ $g.repo }});
