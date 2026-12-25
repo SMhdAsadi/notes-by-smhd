@@ -140,37 +140,37 @@ Draft mapping for the 16 existing posts (review and adjust during Phase 2):
 ## 6. Execution Phases
 
 ### Phase 1: Infrastructure, Tooling & Static Assets
-- [ ] Upgrade Hugo locally and pin the latest stable `0.172.x` in `.github/workflows/hugo.yaml`.
-- [ ] Fix CI timezone (`TZ: Asia/Tehran`), update GitHub Actions versions, and remove unused Node install steps.
-- [ ] Untrack `.hugo_build.lock` from git.
-- [ ] Trim `.gitignore` and decide whether to keep minimal `package.json` Hugo scripts or replace with a `Makefile`/`justfile`.
-- [ ] Replace `static/fonts/IRANSansX*.woff` with `.woff2` files and verify variable + fallback font files match CSS declarations.
-- [ ] Optimize or replace `static/favicon.svg` (102 KB → <3 KB) and verify favicon/webmanifest assets.
-- [ ] Remove Google Analytics from `config/_default/hugo.toml` and configure Cloudflare Web Analytics (auto-inject via Cloudflare dashboard or minimal Hugo config token).
+- [x] Upgrade Hugo locally and pin the latest stable `0.172.x` in `.github/workflows/hugo.yaml`.
+- [x] Fix CI timezone (`TZ: Asia/Tehran`), update GitHub Actions versions, and remove unused Node install steps.
+- [x] Untrack `.hugo_build.lock` from git.
+- [x] Trim `.gitignore` and decide whether to keep minimal `package.json` Hugo scripts or replace with a `Makefile`/`justfile`.
+- [x] Replace `static/fonts/IRANSansX*.woff` with `.woff2` files and verify variable + fallback font files match CSS declarations.
+- [x] Optimize or replace `static/favicon.svg` (102 KB → <3 KB) and verify favicon/webmanifest assets.
+- [x] Remove Google Analytics from `config/_default/hugo.toml` and configure Cloudflare Web Analytics (auto-inject via Cloudflare dashboard or minimal Hugo config token).
 
 ### Phase 2: Taxonomy Simplification & Content Migration
-- [ ] Configure `[taxonomies]` in `config/_default/hugo.toml` to keep only `category = 'categories'` (disabling `tags`).
-- [ ] Replace the 9 legacy `content/categories/*` image bundles with the 4 new categories (`life`, `thoughts`, `learning`, `science`) without category cover images.
-- [ ] Migrate front matter across all 16 posts: apply the 4-category mapping, remove `tags` and `keywords`, keep `description` for SEO/OG only, and preserve `date`/`title`/`image`/`math`.
-- [ ] Remove `content/search/index.md` and `content/archives/index.md` (if homepage serves as the full archive), updating `config/_default/menus.toml`.
-- [ ] Add redirects (`aliases` or Cloudflare Redirect Rules) for retired category, search, and archive URLs.
-- [ ] Simplify `archetypes/default.md` to minimal Obsidian-friendly TOML front matter.
+- [x] Configure `[taxonomies]` in `config/_default/hugo.toml` to keep only `category = 'categories'` (disabling `tags`).
+- [x] Replace the 9 legacy `content/categories/*` image bundles with the 4 new categories (`life`, `thoughts`, `learning`, `science`) without category cover images.
+- [x] Migrate front matter across all 16 posts: apply the 4-category mapping, remove `tags` and `keywords`, keep `description` for SEO/OG only, and preserve `date`/`title`/`image`/`math`.
+- [x] Remove `content/search/index.md` and `content/archives/index.md` (if homepage serves as the full archive), updating `config/_default/menus.toml`.
+- [x] Add redirects (`aliases` or Cloudflare Redirect Rules) for retired category, search, and archive URLs.
+- [x] Simplify `archetypes/default.md` to minimal Obsidian-friendly TOML front matter.
 
 ### Phase 3: Custom Minimal Hugo Theme
-- [ ] Remove `themes/hugo-theme-stack` Git submodule, `.gitmodules`, `theme = 'hugo-theme-stack'`, `assets/scss/custom.scss`, `layouts/partials/head/custom.html`, and Stack-only config (`params.toml` widgets, `related.toml`).
-- [ ] Remove `sudo snap install dart-sass` and `submodules: recursive` from `.github/workflows/hugo.yaml`.
-- [ ] Build core Hugo layouts (`baseof.html`, `home.html`, `single.html`, `taxonomy.html`/`term.html`, `404.html`) with semantic HTML5 and RTL (`dir="rtl"`, `lang="fa-IR"`).
-- [ ] Implement Jalali date formatting and Jalali-year grouping in Hugo templates.
-- [ ] Build modern native CSS (single-column `65ch`, paper light/dark palette, IRANSansX typography, RTL/bidi inline rules, blockquote styling, responsive tables/code blocks, subtle muted category strip above the homepage list, strict single-line `title + date` rows).
-- [ ] Implement flash-free light/dark theme toggle synced with `prefers-color-scheme`, `localStorage`, and Giscus.
-- [ ] Implement collapsible `<details>` TOC partial for long posts.
-- [ ] Implement Hugo Image Render Hook (`loading="lazy"`, `decoding="async"`, responsive sizing, explicit `width`/`height`).
-- [ ] Configure Goldmark `passthrough` and conditional KaTeX partial for `math = true` posts.
-- [ ] Implement Giscus comments partial and previous/next post navigation.
-- [ ] Implement SEO/OpenGraph/Twitter Card/JSON-LD partials (with default fallback OG image) and full-content RSS template (`index.xml`).
+- [x] Remove `themes/hugo-theme-stack` Git submodule, `.gitmodules`, `theme = 'hugo-theme-stack'`, `assets/scss/custom.scss`, `layouts/partials/head/custom.html`, and Stack-only config (`params.toml` widgets, `related.toml`).
+- [x] Remove `sudo snap install dart-sass` and `submodules: recursive` from `.github/workflows/hugo.yaml`.
+- [x] Build core Hugo layouts (`baseof.html`, `home.html`, `single.html`, `taxonomy.html`/`term.html`, `404.html`) with semantic HTML5 and RTL (`dir="rtl"`, `lang="fa-IR"`).
+- [x] Implement Jalali date formatting and Jalali-year grouping in Hugo templates.
+- [x] Build modern native CSS (single-column `65ch`, paper light/dark palette, IRANSansX typography, RTL/bidi inline rules, blockquote styling, responsive tables/code blocks, subtle muted category strip above the homepage list, strict single-line `title + date` rows).
+- [x] Implement flash-free light/dark theme toggle synced with `prefers-color-scheme`, `localStorage`, and Giscus.
+- [x] Implement collapsible `<details>` TOC partial for long posts.
+- [x] Implement Hugo Image Render Hook (`loading="lazy"`, `decoding="async"`, responsive sizing, explicit `width`/`height`).
+- [x] Configure Goldmark `passthrough` and conditional KaTeX partial for `math = true` posts.
+- [x] Implement Giscus comments partial and previous/next post navigation.
+- [x] Implement SEO/OpenGraph/Twitter Card/JSON-LD partials (with default fallback OG image) and full-content RSS template (`index.xml`).
 
 ### Phase 4: Content Polish, QA & Documentation
-- [ ] Write concise homepage introduction copy and complete `content/about_me/index.md`.
-- [ ] End-to-end visual and functional QA across all 16 posts (desktop & mobile, light & dark modes, image-heavy posts, blockquote posts, and the LaTeX math post).
-- [ ] Audit HTML validity (no nested `<head>`), Lighthouse scores, RSS feed output, OpenGraph cards, redirects for retired URLs, and Giscus comment preservation on existing post paths.
-- [ ] Update `GLOSSARY.md` to reflect the custom theme, 4-category taxonomy, removed tags/search, and updated tooling.
+- [x] Write concise homepage introduction copy and complete `content/about_me/index.md`.
+- [x] End-to-end visual and functional QA across all 16 posts (desktop & mobile, light & dark modes, image-heavy posts, blockquote posts, and the LaTeX math post).
+- [x] Audit HTML validity (no nested `<head>`), Lighthouse scores, RSS feed output, OpenGraph cards, redirects for retired URLs, and Giscus comment preservation on existing post paths.
+- [x] Update `GLOSSARY.md` to reflect the custom theme, 4-category taxonomy, removed tags/search, and updated tooling.
