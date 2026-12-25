@@ -1,6 +1,6 @@
 baseURL = 'https://notesbysmhd.ir/'
 locale = 'fa-IR'
-title = 'Notes By SMhd'
+title = 'یادداشت‌های سید محمد اسدی'
 enableRobotsTXT = true
 
 defaultContentLanguage = 'fa'
