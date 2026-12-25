@@ -36,10 +36,15 @@
   updateButton(getActiveTheme());
 
   if (toggle) {
+    var switchTimer = null;
     toggle.addEventListener("click", function () {
       var next = getActiveTheme() === "dark" ? "light" : "dark";
-      root.classList.add("theme-ready");
+      root.classList.add("theme-switching");
       root.setAttribute("data-theme", next);
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(function () {
+        root.classList.remove("theme-switching");
+      }, 250);
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
