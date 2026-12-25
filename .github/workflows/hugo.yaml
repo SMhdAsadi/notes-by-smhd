@@ -1,32 +1,22 @@
-# Sample workflow for building and deploying a Hugo site to GitHub Pages
-name: Deploy Hugo site to Pages
+name: Deploy Hugo site to Cloudflare
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches:
       - main
-
-  # Verifies builds on pull requests targeting the default branch (no deploy)
   pull_request:
     branches:
       - main
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Default permissions allow build's Setup Pages (on push/workflow_dispatch); deploy adds id-token: write
 permissions:
   contents: read
-  pages: write
 
-# Default to bash
 defaults:
   run:
     shell: bash
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
     env:
@@ -40,49 +30,20 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Setup Pages
-        id: pages
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: actions/configure-pages@v6
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
           TZ: Asia/Tehran
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: |
-          if [ -n "$PAGES_BASE_URL" ]; then
-            hugo \
-              --gc \
-              --minify \
-              --baseURL "$PAGES_BASE_URL/"
-          else
-            hugo --gc --minify
-          fi
-      - name: Upload artifact
+        run: hugo --gc --minify
+      - name: Setup Node.js
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/setup-node@v4
         with:
-          path: ./public
-
-  # Deployment job
-  deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    permissions:
-      pages: write
-      id-token: write
-    # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-    # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-    concurrency:
-      group: "pages"
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-
+          node-version: 22
+      - name: Deploy to Cloudflare
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
