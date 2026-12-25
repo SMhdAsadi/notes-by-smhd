@@ -1,5 +1,10 @@
 <header class="site-header">
-  <a class="site-title" href="{{ "/" | relURL }}">{{ replace site.Title "سید محمد اسدی" `<span class="site-title-name">سید محمد اسدی</span>` | safeHTML }}</a>
+  <a class="site-title" href="{{ "/" | relURL }}">
+    <svg class="site-logo" viewBox="104 90 320 348" width="24" height="26" aria-hidden="true">
+      <path fill-rule="evenodd" d="M 344 102 C 388 100, 418 132, 410 178 C 402 224, 358 256, 288 262 C 248 266, 222 272, 206 282 C 188 294, 180 314, 174 348 C 168 380, 156 408, 130 428 C 118 400, 120 356, 128 302 C 138 242, 168 208, 228 200 C 256 196, 274 190, 280 176 C 288 130, 310 104, 344 102 Z M 342 142 C 322 144, 310 162, 310 184 C 310 202, 322 212, 338 210 C 360 208, 374 192, 374 172 C 374 152, 360 140, 342 142 Z"/>
+    </svg>
+    <span class="site-title-text">{{ replace site.Title "سید محمد اسدی" `<span class="site-title-name">سید محمد اسدی</span>` | safeHTML }}</span>
+  </a>
   <nav class="site-nav" aria-label="ناوبری اصلی">
     {{ range site.Menus.main }}
       <a href="{{ .URL | relURL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>

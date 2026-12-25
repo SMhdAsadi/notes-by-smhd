@@ -109,10 +109,23 @@ button:focus-visible {
 }
 
 .site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.45;
   text-decoration: none;
+}
+
+.site-logo {
+  flex-shrink: 0;
+  fill: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.site-title:hover .site-logo {
+  transform: scale(1.06);
 }
 
 .site-title-name {
