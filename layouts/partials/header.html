@@ -1,5 +1,5 @@
 <header class="site-header">
-  <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <a class="site-title" href="{{ "/" | relURL }}">{{ replace site.Title "سید محمد اسدی" `<span class="site-title-name">سید محمد اسدی</span>` | safeHTML }}</a>
   <nav class="site-nav" aria-label="ناوبری اصلی">
     {{ range site.Menus.main }}
       <a href="{{ .URL | relURL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>

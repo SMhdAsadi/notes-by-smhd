@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2025-01-01"
 
 routes = [
-  { pattern = "likes.notesbysmhd.ir", custom_domain = true }
+  { pattern = "notesbysmhd.ir/api/likes*", zone_name = "notesbysmhd.ir" }
 ]
 
 [vars]

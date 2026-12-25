@@ -10,7 +10,7 @@ mainSections = ['posts']
 
 [likes]
   enabled = true
-  endpoint = 'https://likes.notesbysmhd.ir'
+  endpoint = 'https://notesbysmhd.ir/api'
 
 [comments]
   enabled = false
