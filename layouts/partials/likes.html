@@ -1,0 +1,24 @@
+{{- $siteEnabled := cond (isset site.Params.likes "enabled") site.Params.likes.enabled false -}}
+{{- $pageEnabled := cond (isset .Params "likes") .Params.likes $siteEnabled -}}
+{{- $endpoint := strings.TrimRight "/" (site.Params.likes.endpoint | default "") -}}
+{{- if and $pageEnabled (eq .Section "posts") (or (ne $endpoint "") hugo.IsServer) -}}
+  {{- $slug := strings.Trim .RelPermalink "/" -}}
+  <div class="article-like">
+    <button
+      type="button"
+      class="like-button"
+      id="like-button"
+      data-slug="{{ $slug }}"
+      data-endpoint="{{ $endpoint }}"
+      aria-pressed="false"
+      aria-label="پسندیدن این نوشته"
+    >
+      <svg class="like-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 20.4c-.3 0-.6-.1-.8-.3C7.1 16.5 3 13 3 8.8 3 5.9 5.2 3.8 8 3.8c1.6 0 3.1.8 4 2.1.9-1.3 2.4-2.1 4-2.1 2.8 0 5 2.1 5 5 0 4.2-4.1 7.7-8.2 11.3-.2.2-.5.3-.8.3z"/>
+      </svg>
+      <span class="like-count" id="like-count" aria-live="polite"></span>
+    </button>
+  </div>
+  {{- $likesJS := resources.Get "js/likes.js" | minify | fingerprint -}}
+  <script src="{{ $likesJS.RelPermalink }}" integrity="{{ $likesJS.Data.Integrity }}" defer></script>
+{{- end -}}

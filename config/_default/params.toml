@@ -8,8 +8,12 @@ mainSections = ['posts']
     site = 'SMhdAsadi'
     card = 'summary_large_image'
 
-[comments]
+[likes]
   enabled = true
+  endpoint = 'https://likes.notesbysmhd.ir'
+
+[comments]
+  enabled = false
   provider = 'giscus'
   [comments.giscus]
     repo = 'SMhdAsadi/notes-by-smhd'

@@ -1,0 +1,15 @@
+name = "notes-by-smhd-likes"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+routes = [
+  { pattern = "likes.notesbysmhd.ir", custom_domain = true }
+]
+
+[vars]
+ALLOWED_ORIGIN = "https://notesbysmhd.ir"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "notes-by-smhd-likes"
+database_id = "b29acfe4-722e-4d91-a9d4-409ffde49a3f"

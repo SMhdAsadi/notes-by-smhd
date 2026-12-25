@@ -38,6 +38,7 @@
     </div>
 
     {{ if $isPost }}
+      {{ partial "likes.html" . }}
       <footer class="article-footer">
         {{ if or .PrevInSection .NextInSection }}
           <nav class="post-nav" aria-label="ناوبری نوشته‌ها">
