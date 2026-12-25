@@ -12,7 +12,7 @@
 [[social]]
   identifier = "telegram"
   name = "Telegram"
-  url = "https://t.me/SMhdAsadi"
+  url = "https://t.me/NotesBySMhd"
   weight = 1
   [social.params]
     icon = "brand-telegram"
